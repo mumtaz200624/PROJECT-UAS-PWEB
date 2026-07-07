@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="badge">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z">
+                    </path>
+                </svg>
+                <span>PRO CALCULATOR</span>
+            </div>
+            <h1>
+                <svg class="icon-lg pulse-icon" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+                BMI Calculator
+            </h1>
+            <p class="subtitle">Cek berat badan ideal Kamu</p>
+        </div>
+
+        <form id="bmiForm" action="process.php" method="POST">
+            <div class="form-section">
+                <label class="form-label">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Jenis Kelamin
+                </label>
+                <div class="gender-selection">
+                    <button type="button" class="gender-btn active" data-gender="M">
+                        <div class="gender-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="10" cy="14" r="5"></circle>
+                                <line x1="19" y1="5" x2="13.6" y2="10.4"></line>
+                                <line x1="19" y1="5" x2="14" y2="5"></line>
+                                <line x1="19" y1="5" x2="19" y2="10"></line>
+                            </svg>
+                        </div>
+                        <span class="gender-text">Laki-laki</span>
+                        <div class="gender-check">
+                            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+                    <button type="button" class="gender-btn" data-gender="F">
+                        <div class="gender-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="10" r="5"></circle>
+                                <line x1="12" y1="15" x2="12" y2="21"></line>
+                                <line x1="9" y1="18" x2="15" y2="18"></line>
+                            </svg>
+                        </div>
+                        <span class="gender-text">Perempuan</span>
+                        <div class="gender-check">
+                            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+                <input type="hidden" id="gender" name="gender" value="M">
+            </div>
+
+            <div class="form-section">
+                <label class="form-label" for="height">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z">
+                        </path>
+                        <path d="m14.5 12.5 2-2"></path>
+                        <path d="m11.5 9.5 2-2"></path>
+                        <path d="m8.5 6.5 2-2"></path>
+                        <path d="m17.5 15.5 2-2"></path>
+                    </svg>
+                    Tinggi Badan
+                </label>
+                <div class="input-wrapper">
+                    <div class="input-icon">
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <input type="number" id="height" name="height" placeholder="-" min="50" max="250" step="0.1"
+                        required>
+                    <div class="input-unit"><span>cm</span></div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label class="form-label" for="weight">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
+                        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
+                        <path d="M7 21h10"></path>
+                        <path d="M12 3v18"></path>
+                    </svg>
+                    Berat Badan
+                </label>
+                <div class="input-wrapper">
+                    <div class="input-icon">
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
+                        </svg>
+                    </div>
+                    <input type="number" id="weight" name="weight" placeholder="-" min="10" max="300" step="0.1"
+                        required>
+                    <div class="input-unit"><span>kg</span></div>
+                </div>
+            </div>
+
+            <button type="submit" class="calculate-btn">
+                <span class="btn-content">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="16" y1="14" x2="16" y2="14.01"></line>
+                        <line x1="12" y1="14" x2="12" y2="14.01"></line>
+                        <line x1="8" y1="14" x2="8" y2="14.01"></line>
+                        <line x1="16" y1="18" x2="16" y2="18.01"></line>
+                        <line x1="12" y1="18" x2="12" y2="18.01"></line>
+                        <line x1="8" y1="18" x2="8" y2="18.01"></line>
+                    </svg>
+                    <span>Hitung BMI Sekarang</span>
+                </span>
+                <span class="btn-arrow">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </span>
+                <div class="btn-shine"></div>
+            </button>
+        </form>
+
+        <div class="info-section">
+            <h3>
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Kategori BMI
+            </h3>
+            <div class="category-grid">
+                <div class="category-card" style="--card-color: #3498db;">
+                    <div class="category-icon">
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="category-info">
+                        <span class="category-range">&lt; 18.5</span>
+                        <span class="category-label">Kurus</span>
+                    </div>
+                </div>
+                <div class="category-card" style="--card-color: #2ecc71;">
+                    <div class="category-icon">
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="category-info">
+                        <span class="category-range">18.5 - 24.9</span>
+                        <span class="category-label">Ideal</span>
+                    </div>
+                </div>
+                <div class="category-card" style="--card-color: #f39c12;">
+                    <div class="category-icon">
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="category-info">
+                        <span class="category-range">25.0 - 29.9</span>
+                        <span class="category-label">Kelebihan Berat Badan</span>
+                    </div>
+                </div>
+                <div class="category-card" style="--card-color: #e74c3c;">
+                    <div class="category-icon">
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="category-info">
+                        <span class="category-range">≥ 30.0</span>
+                        <span class="category-label">Obesitas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="script.js"></script>
+</body>
+
+</html>
